@@ -28,6 +28,4 @@ git push
 
 Vercel settings: framework preset **Other**, with no build command and no environment variables.
 
-## Credits
 
-Designed by [Jitesh Thakker](https://jitesht.com).
