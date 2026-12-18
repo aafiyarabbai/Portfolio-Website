@@ -142,7 +142,8 @@ html{overscroll-behavior-y:contain}
 .topbar.stuck{box-shadow:0 10px 24px -16px rgba(60,40,20,.5)}
 .topbar nav:first-child{border-bottom-color:transparent!important}
 .sheet [id]{scroll-margin-top:150px}
-.turnhint{position:absolute;left:0;right:0;bottom:88px;margin:0;text-align:center;font-size:17px;opacity:.75;pointer-events:none}
+.paged .sheet>.turnhint{position:fixed!important;padding:0!important}
+.turnhint{position:fixed;left:clamp(16px,3vw,40px);bottom:22px;right:auto;margin:0;text-align:left;font-size:16px;opacity:.75;pointer-events:none;z-index:20}
 .paged #about .wrap>div:last-child{margin-top:var(--space-2xl)!important}
 @media (min-width:1000px){.journal.paged{margin:0 auto;border-radius:0}}
 @media (max-width:600px){.topbar nav:first-child>div{padding-top:var(--space-xs)!important;padding-bottom:var(--space-xs)!important;gap:var(--space-xs) var(--space-md)!important}.topbar nav:first-child>div>a:first-child{font-size:18px!important}.topbar nav:first-child>div>div{gap:var(--space-md)!important}.topbar nav .btn{min-height:40px;padding:0 var(--space-sm);font-size:14px}.topbar nav .link{font-size:14px}.tabs{padding-top:var(--space-xs)}.sheet [id]{scroll-margin-top:130px}}
@@ -157,19 +158,20 @@ html.has-book,html.has-book body{height:100%;overflow:hidden}
 .paged .sheet header,.paged .sheet section,.paged .sheet footer{padding-top:var(--space-lg)!important}
 .paged .sheet section:not(:last-child){padding-bottom:var(--space-lg)!important}
 .paged .sheet [id]{scroll-margin-top:var(--space-md)}
-.turnhint{bottom:70px}
 .pager{bottom:10px;padding:4px}.pager button{min-height:40px}
 .paged header#top [style*="width:min(100%,420px)"]{width:min(100%,44vh)!important}
 .paged #about [data-reveal=a1]{flex:0 1 auto!important;width:min(100%,34vh);max-width:none!important}
 .paged #about .wrap>div:last-child{margin-top:var(--space-lg)!important}
 #road [data-picture-slot]{aspect-ratio:4 / 5!important}
 @media (min-width:1000px){
-.paged .topbar{display:flex;align-items:flex-end;gap:var(--space-lg);padding:10px clamp(16px,3vw,48px) 0 clamp(56px,4vw,64px);border-bottom:1px solid var(--color-rule)}
-.paged .topbar nav:first-child,.paged .topbar nav:first-child>div{display:contents}
-.paged .topbar nav:first-child>div>a:first-child{order:1;padding-bottom:10px;font-size:22px!important}
-.paged .topbar .tabs{order:2;flex:1;justify-content:center;padding:0;border:0;background:transparent;overflow:visible}
-.paged .topbar nav:first-child>div>div{order:3;padding-bottom:8px;gap:var(--space-md)!important}
-.paged .topbar .btn{min-height:40px}
+.paged .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:var(--space-md);padding:10px clamp(56px,4vw,64px) 0 clamp(56px,4vw,64px);border-bottom:1px solid var(--color-rule)}
+.paged .topbar nav:first-child,.paged .topbar nav:first-child>div{display:contents!important}
+.paged .topbar nav:first-child>div>a:first-child{grid-column:1;grid-row:1;justify-self:start;padding-bottom:10px;font-size:22px!important;white-space:nowrap}
+.paged .topbar .tabs{grid-column:2;grid-row:1;justify-self:center;justify-content:center;padding:0;border:0;background:transparent;overflow:visible}
+.paged .topbar nav:first-child>div>div{grid-column:3;grid-row:1;justify-self:end;align-self:center;flex-wrap:nowrap!important;padding-bottom:4px;gap:var(--space-md)!important}
+.paged .topbar .btn{min-height:38px;padding:0 var(--space-md)}
+.paged .topbar .burger,.paged .topbar .menu{display:none}
+@media (max-width:1149px){.paged .topbar nav .link{display:none}}
 }
 @media (min-width:1000px){
 .paged .sheet[data-hash=route]{flex-direction:row}
@@ -197,6 +199,7 @@ html.has-book,html.has-book body{height:100%;overflow:hidden}
 .paged .sheet p{margin-top:var(--space-xs)}
 }
 @media (max-width:999px){
+.topbar .tabs{max-width:100%}
 .paged #road .wrap>div:first-of-type{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm)!important;margin-top:var(--space-md)!important;align-items:start}
 .paged #road .wrap>div:first-of-type>div{display:contents!important}
 .paged #road figure{margin:0!important;width:100%!important;transform:none!important}
@@ -207,7 +210,7 @@ html.has-book,html.has-book body{height:100%;overflow:hidden}
 }
 @media (max-height:760px) and (max-width:999px){:root{--text-section:clamp(24px,4.4vh,40px)}.paged header#top [style*="width:min(100%,420px)"]{width:min(100%,20vh)!important}.paged #about [data-reveal=a1]{width:min(100%,20vh)!important}}
 .burger{display:none}
-@media (max-width:699px){
+@media (max-width:699px),(max-height:500px){
 .topbar .tabs,.topbar nav:first-child>div>div{display:none!important}
 .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border:1px solid #9A4A36;border-radius:6px;background:var(--blush);cursor:pointer}
 .burger span{display:block;height:2px;border-radius:2px;background:#9A4A36;transition:transform 200ms ease-out,opacity 200ms ease-out}
@@ -222,7 +225,7 @@ html.has-book,html.has-book body{height:100%;overflow:hidden}
 .menu .menu-mail{margin-top:4px;text-align:center;border-radius:4px;background:linear-gradient(135deg,#A8503A,#86402E);color:#fff}
 .pager{display:none!important}
 }
-@media (max-width:699px){
+@media (max-width:699px),(max-height:500px){
 header#top [style*="width:min(100%,420px)"]{width:min(62%,230px)!important;margin-left:auto;margin-right:auto}
 header#top figure{max-width:230px;margin-left:auto!important;margin-right:auto!important}
 #about [data-reveal=a1]{flex:0 0 auto!important;width:min(56%,210px)!important;margin-left:auto!important;margin-right:auto!important}
@@ -233,7 +236,7 @@ header#top figure{max-width:230px;margin-left:auto!important;margin-right:auto!i
 .topbar .tabs{padding-top:0!important}
 .topbar .tabs a{padding-top:7px;padding-bottom:7px;font-size:14px}
 @media (min-width:1000px){.paged .topbar{padding-top:6px!important}.paged .topbar nav:first-child>div>a:first-child{padding-bottom:7px!important;font-size:20px!important}.paged .topbar .tabs a{padding-top:6px;padding-bottom:6px}}
-@media (max-width:699px){.topbar nav:first-child>div{padding-top:6px!important;padding-bottom:6px!important}.burger{width:38px;height:38px;padding:0 9px;gap:4px}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}.menu{max-height:calc(100dvh - 56px)}}
+@media (max-width:699px),(max-height:500px){.topbar nav:first-child>div{padding-top:6px!important;padding-bottom:6px!important}.burger{width:38px;height:38px;padding:0 9px;gap:4px}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}.menu{max-height:calc(100dvh - 56px)}}
 </style>
 </head>
 <body>
@@ -278,6 +281,10 @@ header#top figure{max-width:230px;margin-left:auto!important;margin-right:auto!i
 <nav style="border-bottom:1px solid var(--color-rule)">
 <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-sm) var(--space-lg);padding-top:var(--space-md);padding-bottom:var(--space-md)">
 <a href="#top" style="font-family:var(--font-display);font-weight:400;font-size:24px;color:var(--color-ink);text-decoration:none">Aafiya Rabbani</a>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-lg)">
+<a class="link" href="Aafiya_Rabbani_CV.pdf" download>Download CV</a>
+<a class="btn" href="mailto:aafiyarabbani04@gmail.com">Email me</a>
+</div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div>
 </nav>
@@ -661,7 +668,7 @@ if (fwd) { from.classList.add('turn-away'); to.classList.add('under'); }
 else { to.classList.add('turn-in'); from.classList.add('under'); }
 setTimeout(settle, 580);
 };
-const phone = window.matchMedia('(max-width: 699px)');
+const phone = window.matchMedia('(max-width: 699px), (max-height: 500px)');
 const burger = document.querySelector('.burger'), menu = document.getElementById('menu');
 const setMenu = (open) => { menu.hidden = !open; burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
 burger.addEventListener('click', () => setMenu(menu.hidden));
@@ -679,7 +686,7 @@ const h = document.createElement('p');
 h.className = 'hand turnhint';
 h.setAttribute('aria-hidden', 'true');
 h.textContent = 'Scroll to turn the page ↓';
-s.lastElementChild.appendChild(h);
+s.insertBefore(h, s.firstChild);
 });
 mark(cur);
 pager.addEventListener('click', (e) => { const b = e.target.closest('button[data-dir]'); if (b) go(cur + Number(b.dataset.dir)); });
